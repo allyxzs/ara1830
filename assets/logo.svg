@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#d6c48f"/><stop offset="1" stop-color="#a78bfa"/>
+</linearGradient></defs>
+<rect x="8" y="8" width="224" height="224" rx="52" fill="#0a1020"/>
+<rect x="8" y="8" width="224" height="224" rx="52" fill="none" stroke="url(#g)" stroke-width="5"/>
+<rect x="45" y="70" width="70" height="70" fill="none" stroke="#d6c48f" stroke-width="7"/><rect x="125" y="70" width="70" height="70" fill="#a78bfa" opacity="0.55"/><rect x="45" y="150" width="150" height="34" fill="none" stroke="#d6c48f" stroke-width="7"/>
+<text x="120" y="206" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="800" fill="#eef4ff">ARA 1830</text>
+</svg>

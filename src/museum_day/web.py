@@ -1,0 +1,98 @@
+"""Trilingual page (EN default / PT / ES), gallery floor-plan interface."""
+import json
+
+I18N = {
+ "en": {
+  "demo": "Load demo",
+  "details": "Breakdown",
+  "error": "Could not calculate — check the values.",
+  "f_museums": "Museums (JSON)",
+  "f_start_hour": "Start hour",
+  "hero_hint": "Tap a gallery room to see its hours in the plan.",
+  "loading": "Loading demo…",
+  "local": "Local only · 127.0.0.1 · no cloud",
+  "results": "Results",
+  "run": "Calculate",
+  "s_finish": "Finish hour",
+  "s_missed": "Missed",
+  "s_museums_ok": "Museums visited",
+  "s_total_ticket": "Tickets total",
+  "s_visit_hours": "Visit hours",
+  "s_wait_min": "Waiting min",
+  "subtitle": "Opening hours, timed tickets and the walk between galleries — one calm route.",
+  "title": "Museum Day Planner",
+  "v_full": "Full but doable day",
+  "v_overpacked": "Overpacked — something will be missed",
+  "v_relaxed": "Relaxed route — room to breathe",
+  "verdict": "Verdict",
+  "w_long_wait": "Long wait before a museum opens — start later or swap the order.",
+  "w_missed_close": "A visit would end after closing time — shorten it or reorder the route.",
+  "w_tight": "Tight finish: a visit ends less than 15 minutes before closing.",
+  "w_timed_ticket": "Timed tickets in the plan: book the entry slots in advance.",
+  "warnings": "Heads up"
+ },
+ "es": {
+  "demo": "Cargar demo",
+  "details": "Desglose",
+  "error": "No se pudo calcular — revisa los valores.",
+  "f_museums": "Museos (JSON)",
+  "f_start_hour": "Hora de inicio",
+  "hero_hint": "Toca una sala de la galería para ver sus horarios en el plano.",
+  "loading": "Cargando demo…",
+  "local": "Solo local · 127.0.0.1 · sin nube",
+  "results": "Resultados",
+  "run": "Calcular",
+  "s_finish": "Hora de fin",
+  "s_missed": "Perdidos",
+  "s_museums_ok": "Museos visitados",
+  "s_total_ticket": "Total de entradas",
+  "s_visit_hours": "Horas de visita",
+  "s_wait_min": "Minutos de espera",
+  "subtitle": "Horarios de apertura, entradas con hora y el paseo entre galerías — una ruta tranquila.",
+  "title": "Planificador de Día de Museos",
+  "v_full": "Día lleno pero viable",
+  "v_overpacked": "Demasiado lleno — algo quedará fuera",
+  "v_relaxed": "Ruta tranquila — sobra aire",
+  "verdict": "Veredicto",
+  "w_long_wait": "Espera larga antes de que abra un museo — empieza más tarde o cambia el orden.",
+  "w_missed_close": "Una visita terminaría tras el cierre — acórtala o reordena la ruta.",
+  "w_tight": "Final justo: una visita termina menos de 15 minutos antes del cierre.",
+  "w_timed_ticket": "Entradas con hora en el plan: reserva los horarios con antelación.",
+  "warnings": "Atención"
+ },
+ "pt": {
+  "demo": "Carregar demo",
+  "details": "Detalhamento",
+  "error": "Não deu para calcular — confira os valores.",
+  "f_museums": "Museus (JSON)",
+  "f_start_hour": "Hora de início",
+  "hero_hint": "Toque numa sala da galeria para ver os horários no plano.",
+  "loading": "Carregando demo…",
+  "local": "Só local · 127.0.0.1 · sem nuvem",
+  "results": "Resultados",
+  "run": "Calcular",
+  "s_finish": "Hora de término",
+  "s_missed": "Perdidos",
+  "s_museums_ok": "Museus visitados",
+  "s_total_ticket": "Total de ingressos",
+  "s_visit_hours": "Horas de visita",
+  "s_wait_min": "Minutos de espera",
+  "subtitle": "Horários de abertura, ingressos com hora marcada e a caminhada entre galerias — uma rota tranquila.",
+  "title": "Planejador de Dia de Museus",
+  "v_full": "Dia cheio, mas viável",
+  "v_overpacked": "Lotado demais — algo vai ficar de fora",
+  "v_relaxed": "Rota tranquila — sobra fôlego",
+  "verdict": "Veredito",
+  "w_long_wait": "Espera longa antes de um museu abrir — comece mais tarde ou troque a ordem.",
+  "w_missed_close": "Uma visita terminaria após o fechamento — encurte ou reordene a rota.",
+  "w_tight": "Final apertado: uma visita termina menos de 15 minutos antes do fechamento.",
+  "w_timed_ticket": "Ingressos com hora marcada no plano: reserve os horários com antecedência.",
+  "warnings": "Atenção"
+ }
+}
+
+_PAGE = '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ARA 1830 — Museum Day Planner</title>\n<style>\n*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,\'Segoe UI\',sans-serif;background:#070b14;color:#eef4ff;min-height:100vh}\nbody::before{content:\'\';position:fixed;inset:0;background:radial-gradient(720px 420px at 12% -6%,#d6c48f33,transparent 60%),radial-gradient(640px 420px at 96% 108%,#a78bfa22,transparent 60%),linear-gradient(160deg,#0a1020,#070b14 55%,#0b0f1c);z-index:-1}\n.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 44px}\n.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}\n.brand{display:flex;gap:14px;align-items:center;flex-wrap:wrap}\n.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,#d6c48f,#a78bfa);display:grid;place-items:center;font-weight:900;color:#0a0f1a;font-size:15px;box-shadow:0 10px 30px #d6c48f44}\nh1{font-size:clamp(24px,4vw,38px);margin:0;letter-spacing:-.02em}\n.sub{color:#a9bad6;margin:4px 0 0;max-width:640px}\n.pills{display:flex;gap:8px;flex-wrap:wrap}\n.pill{border:1px solid #ffffff2e;background:#ffffff14;color:#dbe7ff;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;backdrop-filter:blur(8px)}\n.pill.on{background:#d6c48f;color:#0a0f1a;border-color:transparent}\n.grid{display:grid;gap:18px;margin-top:20px}\n.layout-a .grid{grid-template-columns:1fr}.layout-a .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}\n.layout-b .grid{grid-template-columns:minmax(300px,5fr) minmax(300px,6fr)}\n.layout-c .grid{grid-template-columns:minmax(300px,6fr) minmax(280px,5fr)}\n.layout-d .grid{grid-template-columns:minmax(320px,6fr) minmax(280px,5fr)}\n@media(max-width:820px){.grid{grid-template-columns:1fr!important}}\n.card{background:#ffffff10;border:1px solid #ffffff22;border-radius:24px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 18px 44px #00000055;min-width:0}\n.card h2{margin:0 0 14px;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#d6c48f}\n.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}\nlabel{font-size:13px;color:#b9c9e4;display:flex;flex-direction:column;gap:6px}\ninput,select,textarea{background:#0a1222cc;border:1px solid #ffffff2a;border-radius:12px;color:#fff;padding:10px 12px;font-size:15px;width:100%}\ntextarea{font-family:ui-monospace,monospace;font-size:12.5px;min-height:150px}\n.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}\n.btn{background:linear-gradient(135deg,#d6c48f,#a78bfa);color:#0a0f1a;border:0;border-radius:999px;padding:12px 24px;font-weight:900;cursor:pointer;font-size:15px}\n.btn.ghost{background:#ffffff14;color:#e6efff;border:1px solid #ffffff2e}\n.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}\n.stat{background:#0a1222aa;border:1px solid #ffffff1e;border-radius:18px;padding:14px}\n.stat b{display:block;font-size:clamp(22px,3vw,32px);color:#d6c48f;letter-spacing:-.02em;overflow-wrap:anywhere}\n.stat span{font-size:12px;color:#a9bad6;text-transform:uppercase;letter-spacing:.05em}\ntable{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #ffffff18;text-align:left;overflow-wrap:anywhere}\n.warn{background:#f59e0b22;border:1px solid #f59e0b66;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:14px}\n.verdict{font-size:19px;font-weight:800;color:#a78bfa;margin:6px 0}\n.hint{color:#93a7c8;font-size:13px;margin-top:10px}\nfooter{color:#7e92b5;font-size:13px;margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}\n.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}\n.room{border:2px solid #d6c48f88;border-radius:14px;min-height:104px;padding:14px;font-size:30px;font-weight:900;color:#d6c48f;cursor:pointer;background:#ffffff0d;transition:all .2s}\n.room span{display:block;font-size:13px;color:#cbbfa0;font-weight:700;margin-top:6px}\n.room.big{grid-row:span 2;min-height:218px}.room.wide{grid-column:span 2}\n.room.on{background:#d6c48f33;border-color:#d6c48f;transform:scale(1.02)}</style></head>\n<body class="layout-d"><div class="wrap">\n<header class="top"><div class="brand"><div class="logo">ARA<br>1830</div>\n<div><h1 data-i18n="title"></h1><p class="sub" data-i18n="subtitle"></p></div></div>\n<nav class="pills"><button class="pill" data-lang="en">EN</button><button class="pill" data-lang="pt">PT</button><button class="pill" data-lang="es">ES</button></nav></header>\n<div class="grid"><div><section class="card"><h2 data-i18n="hero_hint"></h2>\n<div class="plan" id="plan">\n<div class="room big" data-info="History Museum · 9:00–18:00 · timed">A<span>History</span></div>\n<div class="room" data-info="Modern Art Gallery · 10:00–20:00">B<span>Modern Art</span></div>\n<div class="room" data-info="Science Museum · 9:30–17:30 · timed">C<span>Science</span></div>\n<div class="room" data-info="Café &amp; shop · between galleries">D<span>Café</span></div>\n<div class="room wide" data-info="Atrium · tickets &amp; cloakroom">E<span>Atrium</span></div>\n</div><p class="hint" id="roomInfo"></p></section></div><div style="display:grid;gap:18px"><section class="card"><h2 data-i18n="run"></h2><div class="fields"><label><span data-i18n="f_start_hour"></span><input type="number" step="any" data-field="start_hour" id="f_start_hour" value="9"></label>\n<label style="grid-column:1/-1"><span data-i18n="f_museums"></span><textarea data-field="museums" data-type="json" spellcheck="false">{\n "museums": [\n  {\n   "name": "History Museum",\n   "open": 9,\n   "close": 18,\n   "visit_min": 150,\n   "travel_min": 0,\n   "ticket": 20,\n   "timed": true\n  },\n  {\n   "name": "Modern Art Gallery",\n   "open": 10,\n   "close": 20,\n   "visit_min": 120,\n   "travel_min": 25,\n   "ticket": 18,\n   "timed": false\n  },\n  {\n   "name": "Science Museum",\n   "open": 9.5,\n   "close": 17.5,\n   "visit_min": 120,\n   "travel_min": 20,\n   "ticket": 14,\n   "timed": true\n  }\n ]\n}</textarea></label></div>\n<div class="btns"><button class="btn" id="run" data-i18n="run"></button>\n<button class="btn ghost" id="demo" data-i18n="demo"></button></div></section><section class="card"><h2 data-i18n="results"></h2>\n<div class="verdict" id="verdict"></div><div class="stats" id="stats"></div>\n<h2 style="margin-top:20px" data-i18n="details"></h2>\n<table><tbody id="rows"></tbody></table><div id="warns"></div></section></div></div>\n<footer><span data-i18n="local"></span><span>ara1830 · 127.0.0.1:18300</span></footer>\n</div><script>\nconst I18N = @@I18N@@;\nlet lang = localStorage.getItem(\'ara1830-lang\') || \'en\';\nif (!I18N[lang]) lang = \'en\';\nlet last = null;\nconst $ = s => document.querySelector(s);\nfunction t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }\nfunction applyLang(){\n  document.documentElement.lang = lang === \'pt\' ? \'pt-BR\' : lang;\n  document.querySelectorAll(\'[data-i18n]\').forEach(el => { el.textContent = t(el.dataset.i18n); });\n  document.querySelectorAll(\'.pill[data-lang]\').forEach(b => b.classList.toggle(\'on\', b.dataset.lang === lang));\n  if (last) render(last);\n}\ndocument.querySelectorAll(\'.pill[data-lang]\').forEach(b => b.addEventListener(\'click\', () => {\n  lang = b.dataset.lang; localStorage.setItem(\'ara1830-lang\', lang); applyLang();\n}));\nfunction collect(){\n  const body = {};\n  document.querySelectorAll(\'[data-field]\').forEach(el => {\n    const k = el.dataset.field;\n    if (el.dataset.type === \'json\') { try { Object.assign(body, JSON.parse(el.value)); } catch(e){} }\n    else if (el.type === \'checkbox\') body[k] = el.checked;\n    else if (el.tagName === \'SELECT\') body[k] = el.value;\n    else body[k] = parseFloat(el.value);\n  });\n  return body;\n}\nfunction fmt(v){\n  if (typeof v !== \'number\') return String(v);\n  return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/,\'\').replace(/\\.$/,\'\');\n}\nfunction render(r){\n  last = r;\n  const st = $(\'#stats\'); st.innerHTML = \'\';\n  Object.keys(r.stats).forEach(k => {\n    const d = document.createElement(\'div\'); d.className = \'stat\';\n    d.innerHTML = \'<b></b><span></span>\';\n    d.querySelector(\'b\').textContent = fmt(r.stats[k]);\n    d.querySelector(\'span\').textContent = t(\'s_\' + k);\n    st.appendChild(d);\n  });\n  $(\'#verdict\').textContent = t(\'v_\' + r.verdict);\n  const tb = $(\'#rows\'); tb.innerHTML = \'\';\n  (r.rows || []).forEach(row => {\n    const tr = document.createElement(\'tr\');\n    row.forEach((c, i) => {\n      const td = document.createElement(\'td\');\n      td.textContent = (i === 0 && I18N.en[\'r_\' + c]) ? t(\'r_\' + c) : fmt(c);\n      tr.appendChild(td);\n    });\n    tb.appendChild(tr);\n  });\n  const w = $(\'#warns\'); w.innerHTML = \'\';\n  (r.warnings || []).forEach(code => {\n    const d = document.createElement(\'div\'); d.className = \'warn\'; d.textContent = t(\'w_\' + code); w.appendChild(d);\n  });\n  if (window.onResult) window.onResult(r);\n}\nasync function post(){\n  try {\n    const res = await fetch(\'/api/plan\', {method:\'POST\', headers:{\'Content-Type\':\'application/json\'}, body: JSON.stringify(collect())});\n    render(await res.json());\n  } catch(e){ $(\'#verdict\').textContent = t(\'error\'); }\n}\nasync function demo(){\n  try { const res = await fetch(\'/api/demo\'); render(await res.json()); }\n  catch(e){ $(\'#verdict\').textContent = t(\'error\'); }\n}\n$(\'#run\').addEventListener(\'click\', post);\n$(\'#demo\').addEventListener(\'click\', demo);\napplyLang(); demo();\ndocument.querySelectorAll(\'.room\').forEach(r=>r.addEventListener(\'click\',()=>{\n document.querySelectorAll(\'.room\').forEach(x=>x.classList.remove(\'on\'));\n r.classList.add(\'on\');\n document.getElementById(\'roomInfo\').textContent=r.dataset.info;}));\n</script></body></html>\n'
+
+
+def pagina_html():
+    return _PAGE.replace("@@I18N@@", json.dumps(I18N, ensure_ascii=False))

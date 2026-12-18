@@ -1,0 +1,32 @@
+{
+  "start_hour": 9,
+  "museums": [
+    {
+      "name": "History Museum",
+      "open": 9,
+      "close": 18,
+      "visit_min": 150,
+      "travel_min": 0,
+      "ticket": 20,
+      "timed": true
+    },
+    {
+      "name": "Modern Art Gallery",
+      "open": 10,
+      "close": 20,
+      "visit_min": 120,
+      "travel_min": 25,
+      "ticket": 18,
+      "timed": false
+    },
+    {
+      "name": "Science Museum",
+      "open": 9.5,
+      "close": 17.5,
+      "visit_min": 120,
+      "travel_min": 20,
+      "ticket": 14,
+      "timed": true
+    }
+  ]
+}
